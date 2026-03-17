@@ -19,17 +19,24 @@ namespace ToDoList
 
             if (!string.IsNullOrWhiteSpace(txtTask.Text) && !string.IsNullOrWhiteSpace(txtDate.Text))
             {
+                TodoControl controlToAdd = new TodoControl();
+                DateTime validDate;
 
-                string taskEntry = $"{taskCount} - {txtDate.Text} - {txtTask.Text}";
+                if (DateTime.TryParse(txtDate.Text, out validDate))
+                {
+                    controlToAdd.SetTodo(txtTask.Text, validDate);
+                    controlToAdd.OnDone += ControlToAdd_OnDone;
+
+                    flpTasks.Controls.Add(controlToAdd);
+                    
+                    ClearInputs();
+                }
+                else
+                {
+                    MessageBox.Show("Invalid Date, Please enter a valid date.");
+                }
 
 
-                lstTasks.Items.Add(taskEntry);
-
-
-                taskCount++;
-
-
-                ClearInputs();
             }
             else
             {
@@ -37,6 +44,13 @@ namespace ToDoList
             }
         }
 
+        private void ControlToAdd_OnDone(object? sender, EventArgs e)
+        {
+            if (sender != null && sender is Control)
+            {
+                flpTasks.Controls.Remove((Control)sender);
+            }
+        }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
@@ -49,16 +63,6 @@ namespace ToDoList
             txtTask.Clear();
             txtDate.Clear();
             txtTask.Focus();
-        }
-
-
-        private void lstTasks_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-            if (lstTasks.SelectedIndex != -1)
-            {
-                lstTasks.Items.RemoveAt(lstTasks.SelectedIndex);
-            }
         }
 
         private void btnClear_Click_1(object sender, EventArgs e)

@@ -27,10 +27,10 @@ namespace ToDoList
             txtDate = new TextBox();
             btnClear = new Button();
             btnAdd = new Button();
-            lstTasks = new ListBox();
             grpCreate = new GroupBox();
             groupBox1 = new GroupBox();
             grpTasks = new GroupBox();
+            flpTasks = new FlowLayoutPanel();
             grpCreate.SuspendLayout();
             grpTasks.SuspendLayout();
             SuspendLayout();
@@ -88,16 +88,6 @@ namespace ToDoList
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
             // 
-            // lstTasks
-            // 
-            lstTasks.FormattingEnabled = true;
-            lstTasks.Items.AddRange(new object[] { "Cool thing", "Cooler Thing", "Make Jesse Toast" });
-            lstTasks.Location = new Point(10, 42);
-            lstTasks.Name = "lstTasks";
-            lstTasks.Size = new Size(322, 229);
-            lstTasks.TabIndex = 6;
-            lstTasks.SelectedIndexChanged += lstTasks_SelectedIndexChanged;
-            // 
             // grpCreate
             // 
             grpCreate.Controls.Add(txtTask);
@@ -123,13 +113,20 @@ namespace ToDoList
             // 
             // grpTasks
             // 
-            grpTasks.Controls.Add(lstTasks);
+            grpTasks.Controls.Add(flpTasks);
             grpTasks.Location = new Point(12, 158);
             grpTasks.Name = "grpTasks";
             grpTasks.Size = new Size(338, 287);
             grpTasks.TabIndex = 8;
             grpTasks.TabStop = false;
             grpTasks.Text = "Tasks To Do";
+            // 
+            // flpTasks
+            // 
+            flpTasks.Location = new Point(3, 27);
+            flpTasks.Name = "flpTasks";
+            flpTasks.Size = new Size(329, 269);
+            flpTasks.TabIndex = 0;
             // 
             // Form1
             // 
@@ -161,9 +158,9 @@ namespace ToDoList
         private TextBox txtDate;
         private Button btnClear;
         private Button btnAdd;
-        private ListBox lstTasks;
         private GroupBox grpCreate;
         private GroupBox groupBox1;
         private GroupBox grpTasks;
+        private FlowLayoutPanel flpTasks;
     }
 }
